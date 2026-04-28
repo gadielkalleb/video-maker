@@ -1,35 +1,17 @@
 {
-    "name": "video-maker",
-    "version": "1.0.0",
-    "description": "Projeto open source para fazer vídeos automatizados",
-    "main": "index.js",
-    "scripts": {
-        "start": "node .",
-        "test": "nodemon .",
-        "build-win": "pkg -t node8-win index.js",
-        "build-mac": "pkg -t node8-macos-x64 index.js"
-    },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/filipedeschamps/video-maker.git"
-    },
-    "author": "",
-    "license": "MIT",
-    "bugs": {
-        "url": "https://github.com/filipedeschamps/video-maker/issues"
-    },
-    "homepage": "https://github.com/filipedeschamps/video-maker#readme",
-    "dependencies": {
-        "algorithmia": "^0.3.10",
-        "express": "^4.16.4",
-        "gm": "^1.23.1",
-        "googleapis": "^38.0.0",
-        "image-downloader": "^3.4.2",
-        "readline-sync": "^1.4.9",
-        "sbd": "^1.0.14",
-        "watson-developer-cloud": "^3.18.2"
-    },
-    "devDependencies": {
-        "pkg": "^4.3.7"
-    }
+  "name": "ai-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
 }
